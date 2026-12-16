@@ -130,10 +130,10 @@ if [ "$1" = new-session ]; then printf '$42\n'; fi`)
 	o := Origin{"%7", "@8", "$9", "/dev/pts/2"}
 	for _, tc := range []struct{ key, want string }{
 		{"ctrl-s", "terminal\n--class\n" + editorAppID + "\ntest-editor\n--\n" + settings},
-		{"ctrl-alt-s", "split-window\n-h\n-t\n$9:@8.%7\n" + shellCommand([]string{"test-editor", "--", settings})},
+		{"ctrl-alt-s", "split-window\n-v\n-t\n$9:@8.%7\n" + shellCommand([]string{"test-editor", "--", settings})},
 		{"ctrl-e", "terminal\n--class\n" + editorAppID + "\ntest-editor\n+1\n--\n" + sshConfig},
-		{"ctrl-alt-e", "split-window\n-h\n-t\n$9:@8.%7\n" + shellCommand([]string{"test-editor", "+1", "--", sshConfig})},
-		{"ctrl-alt-p", "split-window\n-h\n-t\n$9:@8.%7"},
+		{"ctrl-alt-e", "split-window\n-v\n-t\n$9:@8.%7\n" + shellCommand([]string{"test-editor", "+1", "--", sshConfig})},
+		{"ctrl-alt-p", "split-window\n-v\n-t\n$9:@8.%7"},
 		{"ctrl-alt-w", "new-window\n-t\n$9:"},
 		{"ctrl-alt-n", "switch-client\n-c\n/dev/pts/2\n-t\n$42"},
 		{"ctrl-alt-t", "terminal\nssh\n-F\n" + sshConfig + "\n--\nweb"},

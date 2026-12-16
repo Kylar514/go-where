@@ -41,7 +41,7 @@ type Config struct {
 
 func defaultConfig() Config {
 	return Config{
-		Destination: "tmux-pane", Fallback: "terminal", EditDestination: "tmux-pane",
+		Destination: "tmux-pane-below", Fallback: "terminal", EditDestination: "tmux-pane-below",
 		Editor: []string{"nvim"}, Terminal: []string{"auto"},
 		FallbackTerminal: []string{"kitty"}, FloatingTerminal: []string{"auto"},
 		RDP: defaultRDPConfig(),

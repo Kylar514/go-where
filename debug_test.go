@@ -49,7 +49,7 @@ func TestDebugActionUsesSameManagedSnapshot(t *testing.T) {
 	if m.state.Debug {
 		t.Fatal("debug leaked into normal launch")
 	}
-	if debugDestination(Origin{Pane: "%1"}) != "tmux-pane" || debugDestination(Origin{}) != "terminal" {
+	if debugDestination(Origin{Pane: "%1"}) != "tmux-pane-below" || debugDestination(Origin{}) != "terminal" {
 		t.Fatal("debug destination is not visible")
 	}
 }

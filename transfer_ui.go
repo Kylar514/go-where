@@ -25,7 +25,7 @@ type PickerState struct {
 }
 
 func pickerHelp(mode string) string {
-	launch := "Enter          Launch using the default destination\nCtrl+Alt+P     New tmux pane\nCtrl+Alt+W     New tmux window\nCtrl+Alt+N     New tmux session\nCtrl+Alt+T     New terminal window"
+	launch := "Enter          Launch using the default destination\nCtrl+Alt+P     New tmux pane below\nCtrl+Alt+W     New tmux window\nCtrl+Alt+N     New tmux session\nCtrl+Alt+T     New terminal window"
 	if mode == "rdp" {
 		launch = "Enter          Launch using rdp.destination (background by default)\nAlt+A          Choose an account and launch selected hosts\nCtrl+Alt+T     Launch in a visible terminal for debugging"
 	}

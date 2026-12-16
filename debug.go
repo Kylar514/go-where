@@ -9,7 +9,7 @@ import (
 
 func debugDestination(o Origin) string {
 	if o.Pane != "" {
-		return "tmux-pane"
+		return "tmux-pane-below"
 	}
 	return "terminal"
 }

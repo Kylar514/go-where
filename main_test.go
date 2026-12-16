@@ -244,7 +244,7 @@ func TestConfigAndQuoting(t *testing.T) {
 	if err := ensureConfig(path); err != nil {
 		t.Fatal(err)
 	}
-	if c, err := loadConfig(path); err != nil || c.Destination != "tmux-pane" {
+	if c, err := loadConfig(path); err != nil || c.Destination != "tmux-pane-below" || c.EditDestination != "tmux-pane-below" {
 		t.Fatalf("defaults: %+v, %v", c, err)
 	}
 	writeTestFile(t, path, `{"destination":"tmux-window","editor":["nvim","-n"]}`)
