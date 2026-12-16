@@ -56,7 +56,7 @@ func app(args []string) error {
 	fs := flag.NewFlagSet("go-where", flag.ContinueOnError)
 	sshConfig := fs.String("ssh-config", filepath.Join(home, ".ssh", "config"), "SSH config to browse and connect with")
 	config := fs.String("config", settings, "local settings database (legacy JSONC paths remain supported)")
-	dest := fs.String("destination", "", "override default: tmux-pane, tmux-window, tmux-session, terminal, current")
+	dest := fs.String("destination", "", "override default: tmux-pane-below, tmux-pane, tmux-window, tmux-session, terminal, current")
 	noPopup := fs.Bool("no-popup", false, "run inline instead of opening a tmux popup")
 	popup := fs.Bool("popup", false, "open inside a tmux popup (default: standalone TUI)")
 	tunnelsConfig := fs.String("tunnels-config", "", "deprecated: legacy tunnel YAML is no longer supported")
@@ -266,7 +266,7 @@ func app(args []string) error {
 				if err = ensureConfig(*config); err != nil {
 					return err
 				}
-				return editFile(*config, 0, "tmux-pane", true, o, c)
+				return editFile(*config, 0, "tmux-pane-below", true, o, c)
 			}
 			continue
 		case "sources":
@@ -331,7 +331,7 @@ func app(args []string) error {
 			if err := ensureConfig(*config); err != nil {
 				return err
 			}
-			return editFile(*config, 0, "tmux-pane", false, o, c)
+			return editFile(*config, 0, "tmux-pane-below", false, o, c)
 		case "ctrl-e", "ctrl-alt-e":
 			if len(selected) == 0 {
 				continue
@@ -357,7 +357,7 @@ func app(args []string) error {
 			if key == "ctrl-alt-e" && o.Pane == "" {
 				return fmt.Errorf("editing in a pane requires tmux; use Ctrl+E for a floating editor")
 			}
-			return editFile(h.File, h.Line, "tmux-pane", key == "ctrl-e", o, c)
+			return editFile(h.File, h.Line, "tmux-pane-below", key == "ctrl-e", o, c)
 		}
 		if len(selected) == 0 {
 			continue
@@ -397,7 +397,7 @@ func app(args []string) error {
 		}
 		switch key {
 		case "ctrl-alt-p":
-			target = "tmux-pane"
+			target = "tmux-pane-below"
 		case "ctrl-alt-w":
 			target = "tmux-window"
 		case "ctrl-alt-n":

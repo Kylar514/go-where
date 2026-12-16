@@ -178,7 +178,7 @@ func editFile(file string, line int, dest string, floating bool, o Origin, c Con
 	argv = append(argv, "--", file)
 	dest = destination(dest, o, c)
 	if dest == "tmux-session" && !floating {
-		return fmt.Errorf("editing supports tmux-pane, tmux-window, terminal or current, not tmux-session")
+		return fmt.Errorf("editing supports tmux panes, tmux-window, terminal or current, not tmux-session")
 	}
 	return launchCommand(dest, argv, o, c, floating)
 }
